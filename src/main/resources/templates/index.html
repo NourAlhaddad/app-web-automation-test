@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Accounts Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">💰 Financial Accounts System</span>
+        <span class="navbar-text text-light">Spring Boot + H2 Database</span>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="page-header mb-4">
+        <h1 class="display-5 text-center">Account Management</h1>
+        <p class="text-center text-muted">Manage your financial accounts efficiently</p>
+    </div>
+
+    <div class="action-buttons mb-4 text-center">
+        <a href="/add" class="btn btn-success btn-lg">
+            <span>➕ Add New Account</span>
+        </a>
+    </div>
+
+    <div th:if="${accounts.isEmpty()}" class="alert alert-info alert-dismissible fade show text-center" role="alert">
+        <strong>No accounts found.</strong> Start by adding a new account.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div th:unless="${accounts.isEmpty()}">
+        <div class="accounts-summary mb-4 p-3 bg-light rounded">
+            <h5 class="card-title">📊 Summary</h5>
+            <p class="mb-0">Total Accounts: <span class="badge bg-primary" th:text="${accounts.size()}"></span></p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered">
+                <thead class="table-dark sticky-top">
+                <tr>
+                    <th class="text-center" style="width: 5%;">ID</th>
+                    <th style="width: 12%;">Account #</th>
+                    <th style="width: 18%;">Owner Name</th>
+                    <th style="width: 12%;">Type</th>
+                    <th class="text-end" style="width: 12%;">Balance</th>
+                    <th class="text-center" style="width: 8%;">Currency</th>
+                    <th class="text-center" style="width: 10%;">Status</th>
+                    <th style="width: 13%;">Created Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="account : ${accounts}" class="align-middle">
+                    <td class="text-center text-muted small" th:text="${account.id}"></td>
+                    <td>
+                        <span class="badge bg-info" th:text="${account.accountNumber}"></span>
+                    </td>
+                    <td th:text="${account.name}"></td>
+                    <td>
+                        <span class="badge bg-secondary" th:text="${account.type}"></span>
+                    </td>
+                    <td class="text-end">
+                        <strong th:text="${#numbers.formatDecimal(account.balance, 1, 2)}"></strong>
+                    </td>
+                    <td class="text-center" th:text="${account.currency}"></td>
+                    <td class="text-center">
+                        <span th:if="${account.status == 'ACTIVE'}" class="badge bg-success">ACTIVE</span>
+                        <span th:unless="${account.status == 'ACTIVE'}" class="badge bg-danger" th:text="${account.status}"></span>
+                    </td>
+                    <td>
+                        <small class="text-muted" th:text="${#temporals.format(account.createdAt, 'yyyy-MM-dd HH:mm')}"></small>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
